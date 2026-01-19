@@ -1,0 +1,21 @@
+-- Tabel untuk menyimpan data Koleksi (Judul, Label, Pengunggah)
+CREATE TABLE IF NOT EXISTS collections (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    label VARCHAR(100),
+    uploader VARCHAR(100),
+    total_size VARCHAR(50),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Tabel untuk menyimpan detail setiap File yang diupload dalam koleksi
+CREATE TABLE IF NOT EXISTS files (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    collection_id INT,
+    real_name VARCHAR(255) NOT NULL,
+    server_name VARCHAR(255) NOT NULL, -- Nama file fisik di folder uploads
+    file_type VARCHAR(100),
+    file_size VARCHAR(50),
+    file_path VARCHAR(255),
+    FOREIGN KEY (collection_id) REFERENCES collections(id) ON DELETE CASCADE
+);
